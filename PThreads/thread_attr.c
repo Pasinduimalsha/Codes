@@ -11,7 +11,7 @@
 #include <pthread.h>
 #include <stdio.h>
 
-void* thread_func(void* arg) {
+void* thread_func() {
     printf("Thread running with custom attributes\n");
     return NULL;
 }

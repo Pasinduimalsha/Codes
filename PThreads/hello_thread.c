@@ -11,6 +11,7 @@ int main() {
 
     // Create the thread
     pthread_create(&thread_id, NULL, print_message, NULL);
+    printf("Thread created with ID: %d\n", thread_id);
 
     // Wait for the thread to finish before closing the program
     pthread_join(thread_id, NULL);
@@ -18,6 +19,5 @@ int main() {
     printf("Thread finished. Back in main.\n");
     return 0;
 }
-
 
 // Craete

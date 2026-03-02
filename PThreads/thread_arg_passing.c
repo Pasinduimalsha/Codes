@@ -19,7 +19,7 @@ void *PrintHello(void *threadid)
    pthread_exit(NULL);
 }
 
-int main(int argc, char *argv[])
+int main()
 {
    pthread_t threads[NUM_THREADS];
    long taskids[NUM_THREADS];
@@ -29,7 +29,7 @@ int main(int argc, char *argv[])
    for (t = 0; t < NUM_THREADS; t++) {
       taskids[t] = t;
       printf("Creating thread %ld\n", t);
-      rc = pthread_create(&threads[t], NULL, PrintHello, (void *)taskids[t]);
+      rc = pthread_create(&threads[t], NULL, PrintHello, (int *) taskids[t]);
       if (rc) {
          printf("ERROR; return code from pthread_create() is %d\n", rc);
          exit(-1);
