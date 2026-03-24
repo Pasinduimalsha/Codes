@@ -14,7 +14,7 @@ CC      = mpicc
 CFLAGS  = -w -O2
 
 # All MPI C targets
-TARGETS = hello helloBsend helloNBsend
+TARGETS = hello helloBsend helloNBsend array ser_array mm
 
 .PHONY: all clean
 
@@ -35,7 +35,25 @@ helloNBsend: mpi_helloNBsend.c
 	$(CC) $(CFLAGS) -o $@ $<
 	@echo "Built: $@"
 
+# ---- Array Assignment - Data Decomposition -------------------------------
+array: mpi_array.c
+	$(CC) $(CFLAGS) -o $@ $<
+	@echo "Built: $@"
+
+# ---- Serial Version of Array Assignment ---------------------------------
+ser_array: ser_array.c
+	$(CC) $(CFLAGS) -o $@ $<
+	@echo "Built: $@"
+
+# ---- Matrix Multiplication - Master/Worker ------------------------------
+mm: mpi_mm.c
+	$(CC) $(CFLAGS) -o $@ $<
+	@echo "Built: $@"
+
 # ---- Remove compiled binaries -------------------------------------------
 clean:
 	rm -f $(TARGETS)
 	@echo "Cleaned."
+
+
+
